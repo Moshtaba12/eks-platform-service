@@ -4,7 +4,7 @@ module "vpc" {
   name = var.vpc_name
   cidr = var.vpc_cidr
 
-  azs             = [var.region + "a", var.region + "b", var.region + "c"]
+  azs             = data.aws_availability_zones.available.names
   private_subnets = [var.vpc_cidr + "/24", var.vpc_cidr + "/24", var.vpc_cidr + "/24"]
   public_subnets  = [var.vpc_cidr + "/24", var.vpc_cidr + "/24", var.vpc_cidr + "/24"]
 
